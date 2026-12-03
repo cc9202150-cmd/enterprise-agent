@@ -37,8 +37,10 @@ class ScriptedLLM:
     script: list[ChatResult]
     model: str = "fake/model"
     seen: list[list[dict]] = field(default_factory=list)
+    response_formats: list = field(default_factory=list)
 
-    async def chat(self, messages, tools=None):
+    async def chat(self, messages, tools=None, response_format=None):
+        self.response_formats.append(response_format)
         self.seen.append([dict(m) for m in messages])
         if not self.script:
             raise AssertionError("LLM called more times than scripted")

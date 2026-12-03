@@ -37,7 +37,8 @@ class ChatResult:
 class ChatModel(Protocol):
     model: str
 
-    async def chat(self, messages: list[dict], tools: list[dict] | None = None) -> ChatResult: ...
+    async def chat(self, messages: list[dict], tools: list[dict] | None = None,
+                   response_format: dict | None = None) -> ChatResult: ...
 
 
 class OpenAICompatChat:
@@ -51,11 +52,14 @@ class OpenAICompatChat:
         self._openrouter = "openrouter.ai" in base_url
         self._client = AsyncOpenAI(base_url=base_url, api_key=api_key or "local", timeout=120)
 
-    async def chat(self, messages: list[dict], tools: list[dict] | None = None) -> ChatResult:
+    async def chat(self, messages: list[dict], tools: list[dict] | None = None,
+                   response_format: dict | None = None) -> ChatResult:
         kwargs: dict[str, Any] = {"model": self.model, "messages": messages, "max_tokens": self.max_tokens,
                                   "temperature": 0}
         if tools:
             kwargs["tools"] = tools
+        if response_format:
+            kwargs["response_format"] = response_format  # e.g. {"type": "json_schema", ...}
         if self._openrouter:
             kwargs["extra_body"] = {"usage": {"include": True}}  # ask OpenRouter to report the real cost
         start = time.perf_counter()

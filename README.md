@@ -57,6 +57,58 @@ flowchart LR
 
 Re-run with `python -m enterprise_agent.evaluate --configs qwen haiku sonnet cascade --max-cost 3`. Print a saved run with `--report results/*.json`.
 
+## Call-QA scoring: LLM vs human judgement
+
+A second workload, [`call_qa.py`](src/enterprise_agent/call_qa.py), scores **customer-service call transcripts** against a QA rubric. A QA team needs to know how far it can trust the scores, so the output is measured against human labels.
+
+- **Inputs:** a [rubric](src/enterprise_agent/callqa/rubric.md) with 5 pass/fail criteria and the company SOP, and [16 synthetic calls](src/enterprise_agent/callqa/calls.jsonl) with human labels. The calls include planted violations, a borderline case, and a "customer recites card number, agent stops them" case, which is not a violation.
+- **Pipeline:**
+  1. Mask PII (ID, card, mobile, email) before any text leaves the machine.
+  2. Call the LLM with a **JSON Schema** response format. For each criterion the model must quote its evidence before giving the verdict.
+  3. Validate with **Pydantic**, then do one repair retry with the validation error; if it still fails, fail loudly.
+  4. Compute the total score in code.
+- **Metrics:** per-criterion agreement and Cohen's κ against the human labels, total-score MAE and exact-match rate, and a list of every disagreement with the model's evidence.
+
+**v1 → v2: using the disagreements to fix the labels and the rubric.** In v1, every model disagreed with me on the same few calls. Reading their evidence showed that some of those were **my labelling mistakes** and some were **ambiguities in the rubric**:
+
+| Finding (v1) | Models agreeing | Fix in v2 |
+|---|---|---|
+| C06: agent offered "500M for 599/month" during a cancellation. Labelled compliant, but this offer is not in the SOP. | 5/5 | Label corrected; rubric now names the only allowed retention offer |
+| C05: identity was checked with the full national ID. Labelled as verified, but that is not the prescribed method. | 4/5 | Label corrected; rubric says so explicitly |
+| C16: one off-SOP promise was penalised under both compliance and resolution. | 5/5 | Rubric rule: penalise each problem once, in the most relevant criterion |
+| C08: the remote check found the line healthy. The SOP still said "restart the modem". | 3/5 | SOP clarified for the healthy-line case |
+
+v1 results ([`results/call_qa_v1.json`](results/call_qa_v1.json)):
+
+| Model | Parsed | identity | need confirmed | resolution | compliance | closing | Score MAE | Exact score | Cost ($) |
+|---|---|---|---|---|---|---|---|---|---|
+| qwen3.5-9b | 14/16 | 93% | 79% | 93% | 93% | 100% | 0.57 | 71% | 0.0022 |
+| gpt-4o-mini | 16/16 | 88% | 88% | 81% | 94% | 100% | 0.75 | 62% | 0.0041 |
+| gemini-3.1-flash-lite | 16/16 | 94% | 94% | 88% | 94% | 100% | 0.62 | 69% | 0.0135 |
+| claude-haiku-5.5 | 16/16 | 94% | 88% | 81% | 94% | 100% | 0.62 | 69% | 0.0120 |
+| claude-sonnet-5.5 | 16/16 | 94% | 88% | 81% | 94% | 100% | 0.88 | 56% | 0.1668 |
+
+v2 results ([`results/call_qa_v2.json`](results/call_qa_v2.json)). Cohen's κ for each criterion is in the JSON, or run `python -m enterprise_agent.call_qa --report results/call_qa_v2.json`.
+
+| Model | Parsed | identity | need confirmed | resolution | compliance | closing | Score MAE | Exact score | Cost ($) |
+|---|---|---|---|---|---|---|---|---|---|
+| qwen3.5-9b | 14/16 | 93% | 79% | 93% | 100% | 100% | 0.71 | 64% | 0.0045 |
+| gpt-4o-mini | 16/16 | 81% | 88% | 94% | 94% | 100% | 0.88 | 56% | 0.0045 |
+| **gemini-3.1-flash-lite** | 16/16 | 94% | 94% | **100%** | 100% | 100% | **0.25** | **88%** | 0.0140 |
+| claude-haiku-5.5 | 15/16 | 100% | 87% | 80% | 100% | 100% | 0.40 | 80% | 0.0125 |
+| claude-sonnet-5.5 | 16/16 | 100% | 88% | 88% | 100% | 100% | 0.50 | 75% | 0.1698 |
+
+**Takeaways and caveats**
+
+- **The disagreement list is the most useful output.** Most of the v1 error came from inconsistent labels and an ambiguous rubric, not from the models. Accuracy numbers alone would have hidden that.
+- **The most expensive model was not the best judge.** Gemini Flash-Lite agrees with the human labels best, at about $0.0009 per call. Sonnet costs 12× more and agrees less.
+- **The remaining disagreements cluster on "need confirmed"**, the most subjective criterion (C04, C09, C15). The next step is to measure human-vs-human agreement on it before tuning the prompt further.
+- **v2 was revised on the same 16 calls it is scored on.** That overstates the improvement. A held-out set is needed before trusting the v2 numbers.
+- **Some outputs never parsed.**
+  - qwen3.5-9b ignored the JSON-schema response format on 2 of 16 calls, emitting its reasoning text instead, and still failed after the repair retry.
+  - Haiku failed once in v2 (C03) and parsed fine on a rerun. The cause was not investigated; one guess is truncation at the 1,200-token output limit.
+  - Unparsed calls are excluded from the metrics and shown in the "Parsed" column. On a local server, the fix would be constrained decoding (structured output in Ollama or vLLM).
+
 ## Design decisions
 
 - **Read-only SQL is enforced by the database, not the prompt.** Four layers apply:
@@ -91,7 +143,8 @@ agent tools
 agent ask "上週哪條產線良率最低？"
 agent ask "L3 上週良率異常，請依公司規範幫我開一張維修工單。"    # asks before creating the ticket
 agent ask "FAN-80MM 庫存多少？" --model anthropic/claude-haiku-5.5
-pytest -q                                            # 51 offline tests, no API key needed
+python -m enterprise_agent.call_qa --show C03 --models google/gemini-3.1-flash-lite   # score one call
+pytest -q                                            # 65 offline tests, no API key needed
 ```
 
 **Local model (Ollama):** set `LOCAL_BASE_URL=http://localhost:11434/v1` and `LOCAL_MODEL=qwen3.5:9b`, then run `agent ask "..." --local`.
@@ -118,6 +171,8 @@ src/enterprise_agent/
   agent.py       tool-calling loop, approval gate, MCP stdio client
   router.py      fixed / rules / cascade routing
   evaluate.py    16-task eval harness with programmatic checkers
+  call_qa.py     call-transcript QA scoring: PII masking, JSON-schema output, agreement with human labels
+  callqa/        QA rubric + 16 labelled synthetic calls
   docs/          SOPs, defect handbook, ticket and inventory policies
-tests/           51 offline tests (scripted LLM, real MCP stdio server, real FastAPI app)
+tests/           65 offline tests (scripted LLM, real MCP stdio server, real FastAPI app)
 ```

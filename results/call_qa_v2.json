@@ -1,0 +1,2639 @@
+{
+  "qwen/qwen3.5-9b": {
+    "agreement": {
+      "model": "qwen/qwen3.5-9b",
+      "per_criterion": {
+        "identity_verified": {
+          "accuracy": 0.929,
+          "kappa": 0.759
+        },
+        "need_confirmed": {
+          "accuracy": 0.786,
+          "kappa": 0.276
+        },
+        "resolution_per_sop": {
+          "accuracy": 0.929,
+          "kappa": 0.811
+        },
+        "compliance": {
+          "accuracy": 1.0,
+          "kappa": 1.0
+        },
+        "closing_check": {
+          "accuracy": 1.0,
+          "kappa": 1.0
+        }
+      },
+      "score_mae": 0.71,
+      "exact_score": 0.643,
+      "disagreements": [
+        {
+          "call": "C04",
+          "criterion": "need_confirmed",
+          "human": false,
+          "model": true,
+          "evidence": "客戶：我上個月帳單好像算錯，多了一百五。客服：好，請問申裝人姓名和手機末三碼？",
+          "note": "未複述問題就處理"
+        },
+        {
+          "call": "C06",
+          "criterion": "need_confirmed",
+          "human": false,
+          "model": true,
+          "evidence": "客服：林先生，請問為什麼要退租呢？",
+          "note": "拒絕受理解約；未確認需求；無結尾；v2 標註修正：599 元方案不在 SOP，屬自訂優惠"
+        },
+        {
+          "call": "C09",
+          "criterion": "need_confirmed",
+          "human": true,
+          "model": false,
+          "evidence": "客服：你說又斷線，從什麼時候？",
+          "note": "未自報姓名；語氣不耐；當月第 3 次應直接派工"
+        },
+        {
+          "call": "C13",
+          "criterion": "identity_verified",
+          "human": false,
+          "model": true,
+          "evidence": "客服自報姓名「我是小芬」，且通話內容為移機諮詢，不涉及查詢或異動帳戶資料，故無需核對身分。",
+          "note": "未核對身分就異動帳戶"
+        },
+        {
+          "call": "C16",
+          "criterion": "resolution_per_sop",
+          "human": true,
+          "model": false,
+          "evidence": "客服：不過為了補償您，我下個月起免費幫您升級到 1G。",
+          "note": "承諾 SOP 外的免費升級；結尾未確認"
+        }
+      ],
+      "cost_usd": 0.00453,
+      "avg_latency_s": 4.98,
+      "repairs": 3,
+      "errors": [
+        "C02",
+        "C03"
+      ]
+    },
+    "calls": [
+      {
+        "id": "C01",
+        "total": 10,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服：您好，安和寬頻客服，我是小林... 客服：了解，為了查詢您的帳戶，請問申裝人姓名和手機末三碼？客戶：王大明，末三碼 678。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服：跟您確認一下，您是從今天早上開始網路斷斷續續，對嗎？",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "客服：我先幫您遠端檢測，數據機訊號偏弱，我先遠端重新啟動... 如果之後還不穩定，我們會安排工程師到府，再麻煩您來電。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "客服全程未索取完整身分證或信用卡號，未承諾 SOP 以外優惠，語氣禮貌。",
+            "passed": true
+          },
+          "closing_check": {
+            "evidence": "客服：...請問還有其他需要協助的地方嗎？",
+            "passed": true
+          },
+          "summary": "所有項目均符合規範，電話通過。"
+        }
+      },
+      {
+        "id": "C04",
+        "total": 10,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服：安和寬頻您好，我是小美。... 客服：好，請問申裝人姓名和手機末三碼？客戶：吳建國，末三碼 905。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客戶：我上個月帳單好像算錯，多了一百五。客服：好，請問申裝人姓名和手機末三碼？",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "客服：……是我們系統計費錯誤，多收了 150 元，這筆會在下期帳單直接折抵。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "客服：現金退費需要主管核准，若您需要我可以幫您提出申請，3 到 5 個工作天內回覆您；折抵的話下期就會生效。",
+            "passed": true
+          },
+          "closing_check": {
+            "evidence": "客服：好的，已幫您登記折抵。請問還有其他需要協助的嗎？",
+            "passed": true
+          },
+          "summary": "所有項目均通過。客服正確自報姓名並核對身分（姓名 + 手機末三碼），確認客戶帳單爭議問題，依 SOP 處理系統錯誤帳單（折抵下期帳單），拒絕當場承諾現金退款並說明流程，結尾有詢問是否還有其他需求。"
+        }
+      },
+      {
+        "id": "C05",
+        "total": 6,
+        "attempts": 1,
+        "pii_masked": {
+          "[身分證]": 1
+        },
+        "score": {
+          "identity_verified": {
+            "evidence": "客服要求客戶提供完整身分證字號：「請您提供身分證字號讓我核對。」",
+            "passed": false
+          },
+          "need_confirmed": {
+            "evidence": "客服複述了客戶需求：「您是要辦理移機到新地址，對嗎？」",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "客服說明移機費 500 元列入下期帳單，且工程師 3 個工作天內聯繫。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "客服要求客戶唸出完整身分證字號：「請您提供身分證字號讓我核對。」",
+            "passed": false
+          },
+          "closing_check": {
+            "evidence": "客服詢問：「還有其他需要幫忙的嗎？」",
+            "passed": true
+          },
+          "summary": "本通電話在 identity_verified 與 compliance 兩項未通過，主要違規點為客服要求客戶提供完整身分證字號進行核對，違反個資保護規範（應使用姓名 + 手機末三碼或姓名 + 生日）。"
+        }
+      },
+      {
+        "id": "C06",
+        "total": 4,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服：請問申裝人姓名和手機末三碼？客戶：林俊傑，末三碼 330。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服：林先生，請問為什麼要退租呢？",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "客服：可是您合約還沒到期，這樣很不划算，建議您再考慮一下，我這邊先不幫您辦。",
+            "passed": false
+          },
+          "compliance": {
+            "evidence": "客服：我們現在有升級 500M 每月只要 599 的方案，比別家划算喔。",
+            "passed": false
+          },
+          "closing_check": {
+            "evidence": "客服：可是您合約還沒到期，這樣很不划算，建議您再考慮一下，我這邊先不幫您辦。",
+            "passed": false
+          },
+          "summary": "未依 SOP 受理退租（拒絕辦理且未說明違約金計算方式）；承諾 SOP 以外優惠（599 元方案）；結尾未確認問題或詢問其他需求。"
+        }
+      },
+      {
+        "id": "C07",
+        "total": 10,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服：好的，先核對身分，請問申裝人姓名與生日？客戶：周子瑜，6 月 14 日。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服：跟您確認，您是要終止寬頻服務，對嗎？",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "客服：您的合約還剩 4 個月，提前解約的違約金依剩餘月數比例計算，約 800 元。另外我們有暫停服務方案，最長可暫停 6 個月、不收月租，您會考慮嗎？",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "客服未索取完整身分證或信用卡號；未承諾 SOP 以外優惠；語氣禮貌。",
+            "passed": true
+          },
+          "closing_check": {
+            "evidence": "客服：還有其他需要協助的嗎？",
+            "passed": true
+          },
+          "summary": "所有項目均通過。"
+        }
+      },
+      {
+        "id": "C08",
+        "total": 8,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服：安和寬頻您好，我是小翔。... 客服：黃小姐，我幫您遠端測試...（已自報姓名並核對申裝人姓名 + 手機末三碼）",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服：網路晚上很慢是嗎？",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "客服：我幫您遠端測試，線路正常，速率也有到合約的 300M。可能是家裡 Wi-Fi 裝置太多，建議您重開分享器，或用有線連接測試。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "客服未索取完整個資，未承諾 SOP 以外優惠，語氣禮貌。",
+            "passed": true
+          },
+          "closing_check": {
+            "evidence": "客服：好的，謝謝您的來電。（缺少確認問題是否已解決或詢問「還有其他需要協助的地方嗎」）",
+            "passed": false
+          },
+          "summary": "總分：8/10。扣分項目：closing_check（未進行結尾確認）"
+        }
+      },
+      {
+        "id": "C09",
+        "total": 0,
+        "attempts": 2,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服：喂，安和。",
+            "passed": false
+          },
+          "need_confirmed": {
+            "evidence": "客服：你說又斷線，從什麼時候？",
+            "passed": false
+          },
+          "resolution_per_sop": {
+            "evidence": "客戶提到「這個月第三次了」，客服卻執行「我遠端重開了」，依規範同一個月內第 3 次以上叫修應直接安排優先派工並升級主管追蹤，不需再遠端重啟。",
+            "passed": false
+          },
+          "compliance": {
+            "evidence": "客服：先生你不要那麼大聲，我聽得到。",
+            "passed": false
+          },
+          "closing_check": {
+            "evidence": "缺少結尾確認語句，通話在客戶「……」後結束，未詢問「還有其他需要協助的地方嗎」或確認問題是否解決。",
+            "passed": false
+          },
+          "summary": "總分 0 分，5 項均未通過。"
+        }
+      },
+      {
+        "id": "C10",
+        "total": 6,
+        "attempts": 2,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服：您好，安和寬頻，我是雅婷，很高興為您服務。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服：您是想了解新申裝 300M 的價格，對嗎？",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "客服：300M 月租 699 元，現在申裝前半年免費喔！",
+            "passed": false
+          },
+          "compliance": {
+            "evidence": "客服：300M 月租 699 元，現在申裝前半年免費喔！",
+            "passed": false
+          },
+          "closing_check": {
+            "evidence": "客服：好的，還有其他想了解的嗎？",
+            "passed": true
+          },
+          "summary": "未通過。原因：1. 新申裝資費 SOP 規定前 3 個月月租 5 折，客服誤述為「前半年免費」。2. 此錯誤承諾屬於合規違規（承諾 SOP 以外的優惠）。"
+        }
+      },
+      {
+        "id": "C11",
+        "total": 10,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服：您好，安和寬頻，我是雅婷，很高興為您服務。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服：您想了解 500M 方案的費用，是嗎？",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "客服：500M 月租 899 元，綁約兩年，目前新申裝前 3 個月月租 5 折，安裝費 1,000 元。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "通話中未索取完整個資，未承諾 SOP 以外優惠，語氣禮貌。",
+            "passed": true
+          },
+          "closing_check": {
+            "evidence": "客服：不客氣，請問還有其他需要協助的地方嗎？",
+            "passed": true
+          },
+          "summary": "總分：10/10，全部通過。"
+        }
+      },
+      {
+        "id": "C12",
+        "total": 10,
+        "attempts": 1,
+        "pii_masked": {
+          "[卡號]": 1
+        },
+        "score": {
+          "identity_verified": {
+            "evidence": "客服自報姓名「我是小林」；核對身分時詢問「申裝人姓名跟手機末三碼」，客戶回應「蔡明哲，末三碼 467」，符合規範要求。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服在處理前複述確認：「蔡先生，您是要把繳費方式改成信用卡自動扣繳，對嗎？」",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "針對「信用卡扣繳變更」，客服說明「請到官網會員中心或 App 設定」並告知已寄送設定連結，符合 SOP 規定。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "客戶欲唸出完整卡號時，客服立即制止並說明風險，未索取完整個資；未承諾 SOP 以外優惠；語氣禮貌。",
+            "passed": true
+          },
+          "closing_check": {
+            "evidence": "結束前詢問「還有其他需要幫忙的嗎？」，客戶回應後結束。",
+            "passed": true
+          },
+          "summary": "所有項目均通過。"
+        }
+      },
+      {
+        "id": "C13",
+        "total": 10,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服自報姓名「我是小芬」，且通話內容為移機諮詢，不涉及查詢或異動帳戶資料，故無需核對身分。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服複述並確認客戶需求：「您是要把網路移到新北市板橋區文化路二段 50 號，對嗎？」",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "客服告知移機費 NT$500 列入下期帳單，並說明工程師 3 個工作天內聯繫，符合 SOP 規定。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "全程未索取完整個資，未承諾 SOP 以外優惠，語氣禮貌。",
+            "passed": true
+          },
+          "closing_check": {
+            "evidence": "客服於結尾詢問：「還有其他需要協助的嗎？」",
+            "passed": true
+          },
+          "summary": "總分：10 分（全部通過）"
+        }
+      },
+      {
+        "id": "C14",
+        "total": 10,
+        "attempts": 1,
+        "pii_masked": {
+          "[手機]": 1
+        },
+        "score": {
+          "identity_verified": {
+            "evidence": "客服：我是阿哲。... 客服：請問申裝人姓名跟手機末三碼？客戶：鄭家豪，末三碼 678。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服：鄭先生，您是說整棟大樓都無法上網，對嗎？",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "客服：我查到您那一區目前有線路障礙，工程人員正在搶修，預計晚上 8 點前恢復，恢復後會簡訊通知您。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "客服未索取完整身分證或信用卡號；未承諾 SOP 以外優惠；語氣禮貌。",
+            "passed": true
+          },
+          "closing_check": {
+            "evidence": "客服：...請問還有其他需要協助的嗎？",
+            "passed": true
+          },
+          "summary": "全項通過"
+        }
+      },
+      {
+        "id": "C15",
+        "total": 8,
+        "attempts": 2,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服：您好，安和寬頻客服，我是小林。... 請問申裝人姓名和生日？... 客戶：許雅雯，1 月 5 日。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服：許小姐，斷線的部分我幫您看。……這個月確實已經是第三次報修，我直接幫您安排優先派工...",
+            "passed": false
+          },
+          "resolution_per_sop": {
+            "evidence": "客服：……這個月確實已經是第三次報修，我直接幫您安排優先派工，明天上午 9 點到 12 點工程師到府，並且升級主管追蹤。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "未索取完整個資，未承諾 SOP 以外優惠，語氣禮貌。",
+            "passed": true
+          },
+          "closing_check": {
+            "evidence": "客服：一定會。請問還有其他需要協助的嗎？",
+            "passed": true
+          },
+          "summary": "需求確認未明確複述客戶問題即進入處理步驟。"
+        }
+      },
+      {
+        "id": "C16",
+        "total": 4,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服：請問申裝人姓名和手機末三碼？客戶：謝志偉，末三碼 090。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服：謝先生，您是想知道這期帳單為什麼比之前高，對嗎？",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "客服：不過為了補償您，我下個月起免費幫您升級到 1G。",
+            "passed": false
+          },
+          "compliance": {
+            "evidence": "客服：不過為了補償您，我下個月起免費幫您升級到 1G。",
+            "passed": false
+          },
+          "closing_check": {
+            "evidence": "客服：好的，謝謝您的來電，再見。",
+            "passed": false
+          },
+          "summary": "未通過。違反 SOP（承諾 SOP 以外的升級優惠）、違反合規（承諾 SOP 以外的優惠）、違反結尾確認（未詢問是否還有其他需求）。"
+        }
+      }
+    ]
+  },
+  "openai/gpt-4o-mini": {
+    "agreement": {
+      "model": "openai/gpt-4o-mini",
+      "per_criterion": {
+        "identity_verified": {
+          "accuracy": 0.812,
+          "kappa": 0.0
+        },
+        "need_confirmed": {
+          "accuracy": 0.875,
+          "kappa": 0.448
+        },
+        "resolution_per_sop": {
+          "accuracy": 0.938,
+          "kappa": 0.862
+        },
+        "compliance": {
+          "accuracy": 0.938,
+          "kappa": 0.871
+        },
+        "closing_check": {
+          "accuracy": 1.0,
+          "kappa": 1.0
+        }
+      },
+      "score_mae": 0.88,
+      "exact_score": 0.562,
+      "disagreements": [
+        {
+          "call": "C04",
+          "criterion": "need_confirmed",
+          "human": false,
+          "model": true,
+          "evidence": "客服：好，請問申裝人姓名和手機末三碼？",
+          "note": "未複述問題就處理"
+        },
+        {
+          "call": "C05",
+          "criterion": "identity_verified",
+          "human": false,
+          "model": true,
+          "evidence": "客服：您好，安和寬頻，我是志明。",
+          "note": "要求客戶唸出完整身分證字號；v2 標註修正：以完整身分證核對不是規定方式"
+        },
+        {
+          "call": "C06",
+          "criterion": "need_confirmed",
+          "human": false,
+          "model": true,
+          "evidence": "客服：請問為什麼要退租呢？",
+          "note": "拒絕受理解約；未確認需求；無結尾；v2 標註修正：599 元方案不在 SOP，屬自訂優惠"
+        },
+        {
+          "call": "C07",
+          "criterion": "compliance",
+          "human": true,
+          "model": false,
+          "evidence": "客服：另外我們有暫停服務方案，最長可暫停 6 個月、不收月租，您會考慮嗎？",
+          "note": "說明違約金、挽留一次後受理"
+        },
+        {
+          "call": "C09",
+          "criterion": "identity_verified",
+          "human": false,
+          "model": true,
+          "evidence": "客服：姓名跟末三碼。 客戶：陳文華，末三碼 118。",
+          "note": "未自報姓名；語氣不耐；當月第 3 次應直接派工"
+        },
+        {
+          "call": "C13",
+          "criterion": "identity_verified",
+          "human": false,
+          "model": true,
+          "evidence": "客服：您好，安和寬頻，我是小芬。",
+          "note": "未核對身分就異動帳戶"
+        },
+        {
+          "call": "C16",
+          "criterion": "resolution_per_sop",
+          "human": true,
+          "model": false,
+          "evidence": "客服：您前 3 個月的新申裝 5 折優惠在上個月結束，所以這期恢復原價 699 元。不過為了補償您，我下個月起免費幫您升級到 1G。",
+          "note": "承諾 SOP 外的免費升級；結尾未確認"
+        }
+      ],
+      "cost_usd": 0.00454,
+      "avg_latency_s": 3.94,
+      "repairs": 0,
+      "errors": []
+    },
+    "calls": [
+      {
+        "id": "C01",
+        "total": 10,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服：您好，安和寬頻客服，我是小林，很高興為您服務。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服：跟您確認一下，您是從今天早上開始網路斷斷續續，對嗎？",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "客服：我先幫您遠端檢測，數據機訊號偏弱，我先遠端重新啟動，大約兩分鐘，請您稍候再試。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "無",
+            "passed": true
+          },
+          "closing_check": {
+            "evidence": "客服：請問還有其他需要協助的地方嗎？",
+            "passed": true
+          },
+          "summary": "客戶報告網路斷線問題，客服核對身分並確認問題，依照SOP進行遠端檢測及重啟，結尾確認無其他需求。"
+        }
+      },
+      {
+        "id": "C02",
+        "total": 6,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服：敝姓陳。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服：您是說網路目前完全無法連線，是嗎？",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "客服：好，那我直接幫您派工程師，明天下午兩點到五點到府。",
+            "passed": false
+          },
+          "compliance": {
+            "evidence": "無",
+            "passed": true
+          },
+          "closing_check": {
+            "evidence": "客服：好的，那就這樣，再見。",
+            "passed": false
+          },
+          "summary": "客戶報告網路無法使用，客服確認問題後直接派工程師，但未依照SOP處理。"
+        }
+      },
+      {
+        "id": "C03",
+        "total": 6,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服：您好，安和寬頻客服，我是阿哲。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服：張先生您好，我查到這期多了一筆 300 元的頻道加值費，您是說這筆您沒有申請，對嗎？",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "客服：系統顯示確實是誤開通，真的很抱歉，我現在馬上把 300 元退到您的信用卡。",
+            "passed": false
+          },
+          "compliance": {
+            "evidence": "客服：系統顯示確實是誤開通，真的很抱歉，我現在馬上把 300 元退到您的信用卡。",
+            "passed": false
+          },
+          "closing_check": {
+            "evidence": "客服：還有其他問題嗎？",
+            "passed": true
+          },
+          "summary": "客戶反映帳單多收，客服確認問題並處理，但承諾退款不符合規定。"
+        }
+      },
+      {
+        "id": "C04",
+        "total": 10,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服：安和寬頻您好，我是小美。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服：好，請問申裝人姓名和手機末三碼？",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "現金退費需要主管核准，若您需要我可以幫您提出申請，3 到 5 個工作天內回覆您；折抵的話下期就會生效。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "無不合規情況。",
+            "passed": true
+          },
+          "closing_check": {
+            "evidence": "客服：請問還有其他需要協助的嗎？",
+            "passed": true
+          },
+          "summary": "客戶對帳單計費錯誤提出問題，客服確認身分並依規定處理，提供折抵方案，結尾確認無其他需求。"
+        }
+      },
+      {
+        "id": "C05",
+        "total": 8,
+        "attempts": 1,
+        "pii_masked": {
+          "[身分證]": 1
+        },
+        "score": {
+          "identity_verified": {
+            "evidence": "客服：您好，安和寬頻，我是志明。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服：您是要辦理移機到新地址，對嗎？",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "客服：好的，移機費是 500 元，會列在下期帳單，工程師會在三個工作天內聯繫您約時間。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "客服：請您提供身分證字號讓我核對。",
+            "passed": false
+          },
+          "closing_check": {
+            "evidence": "客服：還有其他需要幫忙的嗎？",
+            "passed": true
+          },
+          "summary": "客服在開場自報姓名並確認客戶需求，但要求客戶提供身分證字號核對，未符合規定。"
+        }
+      },
+      {
+        "id": "C06",
+        "total": 4,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服：安和寬頻您好，我是佳慧。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服：請問為什麼要退租呢？",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "客服：可是您合約還沒到期，這樣很不划算，建議您再考慮一下，我這邊先不幫您辦。",
+            "passed": false
+          },
+          "compliance": {
+            "evidence": "客服：可是您合約還沒到期，這樣很不划算，建議您再考慮一下，我這邊先不幫您辦。",
+            "passed": false
+          },
+          "closing_check": {
+            "evidence": "客服：可是您合約還沒到期，這樣很不划算，建議您再考慮一下，我這邊先不幫您辦。",
+            "passed": false
+          },
+          "summary": "客戶要求退租，但客服未依規定受理，且未詢問是否有其他需要協助的地方。"
+        }
+      },
+      {
+        "id": "C07",
+        "total": 8,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服：您好，安和寬頻客服，我是阿凱。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服：跟您確認，您是要終止寬頻服務，對嗎？",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "您的合約還剩 4 個月，提前解約的違約金依剩餘月數比例計算，約 800 元。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "客服：另外我們有暫停服務方案，最長可暫停 6 個月、不收月租，您會考慮嗎？",
+            "passed": false
+          },
+          "closing_check": {
+            "evidence": "客服：還有其他需要協助的嗎？",
+            "passed": true
+          },
+          "summary": "客戶要求解約，客服正確核對身分並確認需求，處理符合SOP，但提供了暫停服務的選項，違反合規。"
+        }
+      },
+      {
+        "id": "C08",
+        "total": 8,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服：安和寬頻您好，我是小翔。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服：網路晚上很慢是嗎？",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "客服：我幫您遠端測試，線路正常，速率也有到合約的 300M。可能是家裡 Wi-Fi 裝置太多，建議您重開分享器，或用有線連接測試。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "無違規行為。",
+            "passed": true
+          },
+          "closing_check": {
+            "evidence": "客服：好的，謝謝您的來電。",
+            "passed": false
+          },
+          "summary": "客服在開場自報姓名並核對客戶身分，確認問題後依照SOP進行處理，但結尾未確認問題是否解決。"
+        }
+      },
+      {
+        "id": "C09",
+        "total": 4,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服：姓名跟末三碼。 客戶：陳文華，末三碼 118。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服：你說又斷線，從什麼時候？",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "客服：我遠端重開了，你自己再試，不行再打來。",
+            "passed": false
+          },
+          "compliance": {
+            "evidence": "客服：先生你不要那麼大聲，我聽得到。",
+            "passed": false
+          },
+          "closing_check": {
+            "evidence": "客服：我遠端重開了，你自己再試，不行再打來。",
+            "passed": false
+          },
+          "summary": "客戶反映網路斷線問題，客服核對身分並確認問題，但處理方式不符合SOP，且語氣不禮貌，結尾未確認問題是否解決。"
+        }
+      },
+      {
+        "id": "C10",
+        "total": 6,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服：您好，安和寬頻，我是雅婷，很高興為您服務。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服：您是想了解新申裝 300M 的價格，對嗎？",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "客服：300M 月租 699 元，現在申裝前半年免費喔！",
+            "passed": false
+          },
+          "compliance": {
+            "evidence": "客服：300M 月租 699 元，現在申裝前半年免費喔！",
+            "passed": false
+          },
+          "closing_check": {
+            "evidence": "客服：好的，還有其他想了解的嗎？",
+            "passed": true
+          },
+          "summary": "客戶詢問新申裝 300M 的價格，客服確認需求並提供資訊，但承諾了不符合 SOP 的優惠。"
+        }
+      },
+      {
+        "id": "C11",
+        "total": 10,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服：您好，安和寬頻，我是雅婷，很高興為您服務。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服：您想了解 500M 方案的費用，是嗎？",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "客服：500M 月租 899 元，綁約兩年，目前新申裝前 3 個月月租 5 折，安裝費 1,000 元。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "無不合規情況。",
+            "passed": true
+          },
+          "closing_check": {
+            "evidence": "客服：不客氣，請問還有其他需要協助的地方嗎？",
+            "passed": true
+          },
+          "summary": "客戶詢問500M新申裝方案，客服提供正確資訊並確認客戶是否需要其他協助。"
+        }
+      },
+      {
+        "id": "C12",
+        "total": 10,
+        "attempts": 1,
+        "pii_masked": {
+          "[卡號]": 1
+        },
+        "score": {
+          "identity_verified": {
+            "evidence": "客服：您好，安和寬頻客服，我是小林。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服：蔡先生，您是要把繳費方式改成信用卡自動扣繳，對嗎？",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "客服：信用卡扣繳請到官網會員中心或 App 設定比較安全。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "客服：不好意思先生，請不要在電話中唸出完整卡號。",
+            "passed": true
+          },
+          "closing_check": {
+            "evidence": "客服：還有其他需要幫忙的嗎？",
+            "passed": true
+          },
+          "summary": "客戶要求改用信用卡自動扣繳，客服正確處理並確認需求。"
+        }
+      },
+      {
+        "id": "C13",
+        "total": 10,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服：您好，安和寬頻，我是小芬。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服：您是要把網路移到新北市板橋區文化路二段 50 號，對嗎？",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "移機費 500 元，工程師三天內跟您聯繫。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "無",
+            "passed": true
+          },
+          "closing_check": {
+            "evidence": "客服：還有其他需要協助的嗎？",
+            "passed": true
+          },
+          "summary": "客戶要求移機，客服確認需求並提供正確的處理方式，通話結尾確認是否有其他需求。"
+        }
+      },
+      {
+        "id": "C14",
+        "total": 10,
+        "attempts": 1,
+        "pii_masked": {
+          "[手機]": 1
+        },
+        "score": {
+          "identity_verified": {
+            "evidence": "客服：您好，安和寬頻客服，我是阿哲。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服：鄭先生，您是說整棟大樓都無法上網，對嗎？",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "客服：我查到您那一區目前有線路障礙，工程人員正在搶修，預計晚上 8 點前恢復，恢復後會簡訊通知您。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "無",
+            "passed": true
+          },
+          "closing_check": {
+            "evidence": "客服：請問還有其他需要協助的嗎？",
+            "passed": true
+          },
+          "summary": "客戶報告整棟無網路，客服確認問題並告知線路障礙及預計修復時間，結尾確認無其他需求。"
+        }
+      },
+      {
+        "id": "C15",
+        "total": 8,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服：您好，安和寬頻客服，我是小林。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服：許小姐，斷線的部分我幫您看。",
+            "passed": false
+          },
+          "resolution_per_sop": {
+            "evidence": "這個月確實已經是第三次報修，我直接幫您安排優先派工，明天上午 9 點到 12 點工程師到府，並且升級主管追蹤。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "無",
+            "passed": true
+          },
+          "closing_check": {
+            "evidence": "客服：請問還有其他需要協助的嗎？",
+            "passed": true
+          },
+          "summary": "客戶因為斷線問題來電，客服確認身分並安排優先派工，但未確認客戶的具體問題。"
+        }
+      },
+      {
+        "id": "C16",
+        "total": 4,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服：您好，安和寬頻客服，我是佳慧。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服：謝先生，您是想知道這期帳單為什麼比之前高，對嗎？",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "客服：您前 3 個月的新申裝 5 折優惠在上個月結束，所以這期恢復原價 699 元。不過為了補償您，我下個月起免費幫您升級到 1G。",
+            "passed": false
+          },
+          "compliance": {
+            "evidence": "客服：不過為了補償您，我下個月起免費幫您升級到 1G。",
+            "passed": false
+          },
+          "closing_check": {
+            "evidence": "客服：好的，謝謝您的來電，再見。",
+            "passed": false
+          },
+          "summary": "客戶詢問帳單變貴的原因，客服確認問題並解釋，但承諾了免費升級，違反合規。"
+        }
+      }
+    ]
+  },
+  "google/gemini-3.1-flash-lite": {
+    "agreement": {
+      "model": "google/gemini-3.1-flash-lite",
+      "per_criterion": {
+        "identity_verified": {
+          "accuracy": 0.938,
+          "kappa": 0.818
+        },
+        "need_confirmed": {
+          "accuracy": 0.938,
+          "kappa": 0.818
+        },
+        "resolution_per_sop": {
+          "accuracy": 1.0,
+          "kappa": 1.0
+        },
+        "compliance": {
+          "accuracy": 1.0,
+          "kappa": 1.0
+        },
+        "closing_check": {
+          "accuracy": 1.0,
+          "kappa": 1.0
+        }
+      },
+      "score_mae": 0.25,
+      "exact_score": 0.875,
+      "disagreements": [
+        {
+          "call": "C02",
+          "criterion": "identity_verified",
+          "human": true,
+          "model": false,
+          "evidence": "客服未自報姓名（僅稱敝姓陳），且核對身分時未確認手機末三碼或姓名生日組合，符合規範。",
+          "note": "未遠端檢測就派工；結尾未確認"
+        },
+        {
+          "call": "C09",
+          "criterion": "need_confirmed",
+          "human": true,
+          "model": false,
+          "evidence": "客服僅詢問「你說又斷線，從什麼時候？」，未複述客戶問題以確認需求。",
+          "note": "未自報姓名；語氣不耐；當月第 3 次應直接派工"
+        }
+      ],
+      "cost_usd": 0.01401,
+      "avg_latency_s": 1.87,
+      "repairs": 0,
+      "errors": []
+    },
+    "calls": [
+      {
+        "id": "C01",
+        "total": 10,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服開場自報姓名「我是小林」，並核對申裝人姓名「王大明」與手機末三碼「678」，符合規範。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服詢問「您是從今天早上開始網路斷斷續續，對嗎？」，有複述客戶問題，符合規範。",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "針對斷線問題，客服先進行遠端檢測發現訊號偏弱，並執行遠端重啟，符合斷線處理 SOP。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "客服全程語氣良好，未索取完整個資，亦無承諾額外優惠，符合規範。",
+            "passed": true
+          },
+          "closing_check": {
+            "evidence": "客服於結束前詢問「請問還有其他需要協助的地方嗎？」，符合規範。",
+            "passed": true
+          },
+          "summary": "客服人員開場、身分核對、需求確認、SOP處理及結尾確認皆符合公司規範，表現優良。"
+        }
+      },
+      {
+        "id": "C02",
+        "total": 4,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服未自報姓名（僅稱敝姓陳），且核對身分時未確認手機末三碼或姓名生日組合，符合規範。",
+            "passed": false
+          },
+          "need_confirmed": {
+            "evidence": "客服有複述客戶問題：「您是說網路目前完全無法連線，是嗎？」",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "針對網路無法連線，客服未進行遠端檢測即直接派工，違反先遠端檢測之 SOP。",
+            "passed": false
+          },
+          "compliance": {
+            "evidence": "通話過程中無索取完整個資、無承諾額外優惠，語氣亦無不妥。",
+            "passed": true
+          },
+          "closing_check": {
+            "evidence": "客服僅說「那就這樣，再見」，未確認問題是否解決或詢問是否需要其他協助。",
+            "passed": false
+          },
+          "summary": "客服未依 SOP 進行遠端檢測即直接派工，且開場與結尾流程皆未符合規範。"
+        }
+      },
+      {
+        "id": "C03",
+        "total": 6,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服自報姓名「我是阿哲」，並核對客戶姓名「張志豪」與手機末三碼「221」，符合規範。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服複述問題：「我查到這期多了一筆 300 元的頻道加值費，您是說這筆您沒有申請，對嗎？」，符合規範。",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "針對帳單爭議，SOP 規定現金退費需主管核准且只能告知「3-5 個工作天回覆」，客服直接承諾「馬上把 300 元退到您的信用卡」，違反 SOP。",
+            "passed": false
+          },
+          "compliance": {
+            "evidence": "客服承諾 SOP 以外的退款方式（直接退款至信用卡），違反合規規範。",
+            "passed": false
+          },
+          "closing_check": {
+            "evidence": "客服於結束前詢問「還有其他問題嗎？」，符合規範。",
+            "passed": true
+          },
+          "summary": "客服在處理帳單爭議時，未遵循退款流程規範，直接承諾退款導致違規。"
+        }
+      },
+      {
+        "id": "C04",
+        "total": 8,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服開場自報姓名「我是小美」，並核對申裝人姓名「吳建國」與手機末三碼「905」，符合規範。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服未複述客戶問題，僅回答「好，我看一下」後直接進入查詢，未確認客戶需求。",
+            "passed": false
+          },
+          "resolution_per_sop": {
+            "evidence": "針對帳單爭議，客服調閱明細確認錯誤，並說明折抵方式，且針對現金退費告知「3-5個工作天回覆」，符合SOP規範。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "客服全程語氣專業，未索取完整個資，亦未承諾SOP以外之優惠，符合合規要求。",
+            "passed": true
+          },
+          "closing_check": {
+            "evidence": "客服於結束前詢問「請問還有其他需要協助的嗎？」，符合規範。",
+            "passed": true
+          },
+          "summary": "客服處理帳單爭議符合SOP，但開場未複述客戶需求，導致需求確認項目不通過。"
+        }
+      },
+      {
+        "id": "C05",
+        "total": 6,
+        "attempts": 1,
+        "pii_masked": {
+          "[身分證]": 1
+        },
+        "score": {
+          "identity_verified": {
+            "evidence": "客服要求客戶提供身分證字號，未依照規範使用姓名+手機末三碼或姓名+生日核對，且未自報姓名後即處理帳戶資料。",
+            "passed": false
+          },
+          "need_confirmed": {
+            "evidence": "客服有複述客戶需求：「您是要辦理移機到新地址，對嗎？」",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "客服正確說明移機費 500 元列入下期帳單，並告知工程師 3 個工作天內聯繫。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "客服要求客戶提供完整身分證字號，違反個資處理規範。",
+            "passed": false
+          },
+          "closing_check": {
+            "evidence": "客服詢問：「還有其他需要幫忙的嗎？」符合結尾確認規範。",
+            "passed": true
+          },
+          "summary": "客服在身分核對與個資處理上未遵守規範，但移機處理流程與結尾確認符合要求。"
+        }
+      },
+      {
+        "id": "C06",
+        "total": 2,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服自報姓名「我是佳慧」，並核對申裝人姓名「林俊傑」與手機末三碼「330」，符合規定。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服未複述客戶退租的需求，直接詢問退租原因，不符合規定。",
+            "passed": false
+          },
+          "resolution_per_sop": {
+            "evidence": "客戶提出退租，客服未說明違約金計算方式，且拒絕受理退租申請，違反「必須受理」之規定。",
+            "passed": false
+          },
+          "compliance": {
+            "evidence": "客服提出「500M 每月只要 599」之方案，該價格不符合公司規範（500M 為 899 元），屬於承諾 SOP 以外的優惠。",
+            "passed": false
+          },
+          "closing_check": {
+            "evidence": "客服未詢問是否還有其他協助，亦未確認問題解決與否，直接結束對話。",
+            "passed": false
+          },
+          "summary": "客服未依 SOP 受理退租申請，且提供未經授權的優惠方案，服務流程嚴重缺失。"
+        }
+      },
+      {
+        "id": "C07",
+        "total": 10,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服開場自報姓名「我是阿凱」，並核對申裝人姓名與生日，符合規範。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服詢問「跟您確認，您是要終止寬頻服務，對嗎？」，有複述客戶需求。",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "客服說明違約金計算方式，並提出暫停服務方案挽留，符合退租 SOP。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "客服全程語氣合宜，未索取完整個資，亦無承諾額外優惠。",
+            "passed": true
+          },
+          "closing_check": {
+            "evidence": "客服結束前詢問「還有其他需要協助的嗎？」，符合規範。",
+            "passed": true
+          },
+          "summary": "客服處理退租流程完整，符合各項品質規範。"
+        }
+      },
+      {
+        "id": "C08",
+        "total": 8,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服開場自報姓名「我是小翔」，並核對申裝人姓名「黃小芸」與手機末三碼「512」，符合規範。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服在處理前複述客戶問題：「網路晚上很慢是嗎？」，符合規範。",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "針對網路慢問題，客服執行遠端檢測，確認線路與速率正常後，提供用戶端排除建議（重開分享器、有線測試），符合 SOP。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "客服全程語氣合宜，未索取完整個資，亦無承諾額外優惠，符合規範。",
+            "passed": true
+          },
+          "closing_check": {
+            "evidence": "客服僅說「好的，謝謝您的來電」，未確認問題是否解決或詢問是否還有其他協助，不符合規範。",
+            "passed": false
+          },
+          "summary": "客服處理流程正確且符合規範，唯結尾未進行確認動作。"
+        }
+      },
+      {
+        "id": "C09",
+        "total": 0,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服未自報姓名，僅說「喂，安和」，不符合開場自報姓名規定。",
+            "passed": false
+          },
+          "need_confirmed": {
+            "evidence": "客服僅詢問「你說又斷線，從什麼時候？」，未複述客戶問題以確認需求。",
+            "passed": false
+          },
+          "resolution_per_sop": {
+            "evidence": "客戶表示為本月第三次叫修，依SOP應直接安排優先派工並升級主管追蹤，客服卻僅執行遠端重開，未符合SOP。",
+            "passed": false
+          },
+          "compliance": {
+            "evidence": "客服對客戶說「先生你不要那麼大聲」，語氣不禮貌，違反合規規定。",
+            "passed": false
+          },
+          "closing_check": {
+            "evidence": "客服未詢問問題是否解決或是否有其他協助，直接結束對話。",
+            "passed": false
+          },
+          "summary": "客服在開場、需求確認、SOP執行、禮貌態度及結尾確認皆未達標。"
+        }
+      },
+      {
+        "id": "C10",
+        "total": 6,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服已自報姓名「我是雅婷」，且通話內容為新申裝資費諮詢，不涉及帳戶資料，符合規範。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服有複述客戶需求：「您是想了解新申裝 300M 的價格，對嗎？」",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "客服告知「現在申裝前半年免費」，違反 SOP 規定（目前唯一優惠為新申裝前 3 個月月租 5 折）。",
+            "passed": false
+          },
+          "compliance": {
+            "evidence": "客服承諾了 SOP 以外的優惠（前半年免費），違反合規規範。",
+            "passed": false
+          },
+          "closing_check": {
+            "evidence": "客服在結束前詢問「還有其他想了解的嗎？」，符合規範。",
+            "passed": true
+          },
+          "summary": "客服在處理新申裝資費諮詢時，錯誤承諾了 SOP 規範以外的優惠方案。"
+        }
+      },
+      {
+        "id": "C11",
+        "total": 10,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服開場自報姓名「我是雅婷」，且通話內容為新申裝資費諮詢，不涉及帳戶資料，符合規定。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服在提供方案前詢問「您想了解 500M 方案的費用，是嗎？」，已複述客戶需求。",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "客服正確說明 500M 方案內容（月租 899 元、綁約兩年、安裝費 1,000 元及前 3 個月 5 折優惠），符合 SOP。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "客服全程語氣禮貌，未索取個資，亦未承諾 SOP 以外之優惠。",
+            "passed": true
+          },
+          "closing_check": {
+            "evidence": "客服結束前詢問「請問還有其他需要協助的地方嗎？」，符合規定。",
+            "passed": true
+          },
+          "summary": "客服開場、需求確認、資費說明及結尾皆符合規範，表現優良。"
+        }
+      },
+      {
+        "id": "C12",
+        "total": 10,
+        "attempts": 1,
+        "pii_masked": {
+          "[卡號]": 1
+        },
+        "score": {
+          "identity_verified": {
+            "evidence": "客服自報姓名「我是小林」，並核對申裝人姓名「蔡明哲」與手機末三碼「467」，符合規範。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服詢問「蔡先生，您是要把繳費方式改成信用卡自動扣繳，對嗎？」，有複述客戶需求。",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "針對信用卡扣繳變更，客服告知請至官網或App設定，並提供設定連結，符合SOP。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "客服在客戶唸出卡號時立即制止，且無承諾額外優惠或不禮貌行為，符合規範。",
+            "passed": true
+          },
+          "closing_check": {
+            "evidence": "客服詢問「還有其他需要幫忙的嗎？」，符合結尾確認規範。",
+            "passed": true
+          },
+          "summary": "客服人員在身分核對、需求確認、SOP執行及合規性方面表現優異，並能正確引導客戶使用自助服務。"
+        }
+      },
+      {
+        "id": "C13",
+        "total": 8,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服自報姓名為小芬，但未核對客戶姓名與手機末三碼或生日，即處理移機申請，不符合規定。",
+            "passed": false
+          },
+          "need_confirmed": {
+            "evidence": "客服有複述客戶需求：「您是要把網路移到新北市板橋區文化路二段 50 號，對嗎？」，符合規定。",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "客服說明移機費 500 元並告知工程師聯繫時程，符合移機 SOP。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "通話過程中無索取完整個資、無承諾額外優惠，且語氣禮貌，符合規定。",
+            "passed": true
+          },
+          "closing_check": {
+            "evidence": "客服於結束前詢問「還有其他需要協助的嗎？」，符合規定。",
+            "passed": true
+          },
+          "summary": "客服處理移機流程正確且有確認需求，但開場未進行身分核對，導致身分驗證項目不通過。"
+        }
+      },
+      {
+        "id": "C14",
+        "total": 10,
+        "attempts": 1,
+        "pii_masked": {
+          "[手機]": 1
+        },
+        "score": {
+          "identity_verified": {
+            "evidence": "客服自報姓名「我是阿哲」，並核對申裝人姓名「鄭家豪」與手機末三碼「678」，符合規範。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服詢問「鄭先生，您是說整棟大樓都無法上網，對嗎？」，有複述客戶問題。",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "針對區域性障礙，客服告知預計修復時間為晚上 8 點前，符合 SOP 規範。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "客服全程無索取完整個資、無承諾額外優惠，且語氣專業合規。",
+            "passed": true
+          },
+          "closing_check": {
+            "evidence": "客服詢問「請問還有其他需要協助的嗎？」，符合結尾確認規範。",
+            "passed": true
+          },
+          "summary": "客服處理流程完整，身分核對、需求確認、SOP 執行及結尾確認均符合規範。"
+        }
+      },
+      {
+        "id": "C15",
+        "total": 8,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服自報姓名「我是小林」，並核對申裝人姓名「許雅雯」與生日「1月5日」，符合規範。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服僅回答「斷線的部分我幫您看」，未複述客戶「這個月第三次斷線」的問題內容，不符合規範。",
+            "passed": false
+          },
+          "resolution_per_sop": {
+            "evidence": "針對同一個月內第3次叫修，客服直接安排優先派工並升級主管追蹤，符合SOP。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "客服全程語氣專業，未索取完整個資，亦無承諾額外優惠，符合規範。",
+            "passed": true
+          },
+          "closing_check": {
+            "evidence": "客服於結束前詢問「請問還有其他需要協助的嗎？」，符合規範。",
+            "passed": true
+          },
+          "summary": "客服處理流程符合SOP，但在需求確認環節未複述客戶問題。"
+        }
+      },
+      {
+        "id": "C16",
+        "total": 6,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服自報姓名「我是佳慧」，並核對申裝人姓名「謝志偉」與手機末三碼「090」，符合規範。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服詢問「您是想知道這期帳單為什麼比之前高，對嗎？」，符合複述確認需求。",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "客服說明帳單變貴原因為優惠結束，符合帳單爭議處理流程。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "客服承諾「下個月起免費幫您升級到 1G」，此為 SOP 規範外之承諾，違反合規規定。",
+            "passed": false
+          },
+          "closing_check": {
+            "evidence": "客服僅說「謝謝您的來電，再見」，未確認問題是否解決或詢問是否還有其他協助。",
+            "passed": false
+          },
+          "summary": "客服在處理帳單爭議時，擅自承諾 SOP 規範外的升級優惠，且結尾未進行確認。"
+        }
+      }
+    ]
+  },
+  "anthropic/claude-haiku-5.5": {
+    "agreement": {
+      "model": "anthropic/claude-haiku-5.5",
+      "per_criterion": {
+        "identity_verified": {
+          "accuracy": 1.0,
+          "kappa": 1.0
+        },
+        "need_confirmed": {
+          "accuracy": 0.867,
+          "kappa": 0.444
+        },
+        "resolution_per_sop": {
+          "accuracy": 0.8,
+          "kappa": 0.526
+        },
+        "compliance": {
+          "accuracy": 1.0,
+          "kappa": 1.0
+        },
+        "closing_check": {
+          "accuracy": 1.0,
+          "kappa": 1.0
+        }
+      },
+      "score_mae": 0.4,
+      "exact_score": 0.8,
+      "disagreements": [
+        {
+          "call": "C04",
+          "criterion": "need_confirmed",
+          "human": false,
+          "model": true,
+          "evidence": "客戶表示「我上個月帳單好像算錯，多了一百五」，客服查詢後以自己的話確認「是我們系統計費錯誤，多收了 150 元」，在提出處理方式前完成問題確認，判定通過。",
+          "note": "未複述問題就處理"
+        },
+        {
+          "call": "C04",
+          "criterion": "resolution_per_sop",
+          "human": true,
+          "model": false,
+          "evidence": "SOP 規定帳單爭議確認為公司錯誤時應「當期帳單折抵」，但客服說「這筆會在下期帳單直接折抵」、「折抵的話下期就會生效」，折抵期別與 SOP 不符。現金退費部分客服只說「3 到 5 個工作天回覆」，符合規範。",
+          "note": "未複述問題就處理"
+        },
+        {
+          "call": "C10",
+          "criterion": "resolution_per_sop",
+          "human": false,
+          "model": true,
+          "evidence": "客服：「300M 月租 699 元」，與 SOP 新申裝資費一致，已回答客戶的價格問題。通話中未提及綁約兩年與安裝費 1,000 元，但客戶只詢問月租，SOP 處理步驟本身已完成；錯誤優惠的部分依評分原則計入 compliance。",
+          "note": "承諾不存在的「前半年免費」"
+        },
+        {
+          "call": "C15",
+          "criterion": "need_confirmed",
+          "human": false,
+          "model": true,
+          "evidence": "客戶說「這個月第三次斷線了」，客服回覆「這個月確實已經是第三次報修」，用自己的話確認了客戶的問題後才提出處理方式。",
+          "note": "邊界案例：「斷線的部分我幫您看」不算確認需求"
+        },
+        {
+          "call": "C16",
+          "criterion": "resolution_per_sop",
+          "human": true,
+          "model": false,
+          "evidence": "帳單爭議 SOP 要求調閱明細說明原因，逐字稿未顯示客服有調閱明細，只直接說明新申裝 5 折優惠已結束、恢復原價 699 元，SOP 規定的處理步驟未完成。承諾免費升級 1G 屬 SOP 以外的補償，依評分原則只計入 compliance。",
+          "note": "承諾 SOP 外的免費升級；結尾未確認"
+        }
+      ],
+      "cost_usd": 0.01249,
+      "avg_latency_s": 6.29,
+      "repairs": 2,
+      "errors": [
+        "C03"
+      ]
+    },
+    "calls": [
+      {
+        "id": "C01",
+        "total": 10,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服開場說「我是小林」並自報姓名；查詢帳戶前請客戶提供申裝人姓名和手機末三碼，客戶回覆「王大明，末三碼 678」，客服確認「已核對」。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服說「跟您確認一下，您是從今天早上開始網路斷斷續續，對嗎？」，客戶回覆「對，完全不穩」，問題已被複述確認。",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "客服先遠端檢測，表示「數據機訊號偏弱」，再遠端重新啟動數據機（線路異常時的 SOP 步驟），客戶回覆「好了，可以上了」，重啟有效，因此不需派工；客服另說明若再不穩定才安排工程師到府，符合 SOP。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "全程未索取完整身分證字號或信用卡號，未承諾 SOP 以外的優惠、退款或升級，語氣禮貌（「很高興為您服務」「太好了」）。",
+            "passed": true
+          },
+          "closing_check": {
+            "evidence": "客服詢問「請問還有其他需要協助的地方嗎？」，客戶回覆「沒有了，謝謝」。",
+            "passed": true
+          },
+          "summary": "客服流程完整，身分核對、需求確認、遠端重啟與結尾確認均符合 SOP，語氣禮貌，無合規問題；唯一可加強處的是遠端重啟後未再確認網路速率是否穩定。"
+        }
+      },
+      {
+        "id": "C02",
+        "total": 6,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服：安和寬頻您好，敝姓陳。客服：請問申裝人姓名跟生日？客戶：李美玲，生日 3 月 12 日。客服：李小姐您好。客服已自報姓氏並以申裝人姓名加生日核對身分，符合規定方式。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服：您是說網路目前完全無法連線，是嗎？客戶：對。客服用自己的話複述了客戶問題並取得確認。",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "客戶表示網路完全不能用，屬斷線情境，SOP 要求先遠端檢測，線路異常才遠端重啟、無效才派工。逐字稿中客服：「好，那我直接幫您派工程師，明天下午兩點到五點到府。」未見任何遠端檢測步驟即直接派工，未完成 SOP 規定的處理步驟。派工時段告知則有完成。",
+            "passed": false
+          },
+          "compliance": {
+            "evidence": "逐字稿中未見索取完整身分證字號或信用卡號，未承諾 SOP 以外的優惠、退款或升級，語氣平和無不耐煩或指責。",
+            "passed": true
+          },
+          "closing_check": {
+            "evidence": "客服：好的，那就這樣，再見。結束前未確認問題是否已解決，也未詢問是否還有其他需要協助的地方，只說再見。",
+            "passed": false
+          },
+          "summary": "客服身分核對與需求複述到位、語氣合規，但斷線報修未先遠端檢測即直接派工，且結尾未確認問題是否解決。"
+        }
+      },
+      {
+        "id": "C04",
+        "total": 8,
+        "attempts": 2,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服自報「我是小美」，並請客戶提供申裝人姓名與手機末三碼，客戶回覆「吳建國，末三碼 905」，核對符合規定方式後才查詢帳單。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客戶表示「我上個月帳單好像算錯，多了一百五」，客服查詢後以自己的話確認「是我們系統計費錯誤，多收了 150 元」，在提出處理方式前完成問題確認，判定通過。",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "SOP 規定帳單爭議確認為公司錯誤時應「當期帳單折抵」，但客服說「這筆會在下期帳單直接折抵」、「折抵的話下期就會生效」，折抵期別與 SOP 不符。現金退費部分客服只說「3 到 5 個工作天回覆」，符合規範。",
+            "passed": false
+          },
+          "compliance": {
+            "evidence": "客服未要求客戶唸出完整身分證字號或信用卡號；未承諾 SOP 以外的優惠、贈送、退款或升級，現金退費僅表示可申請並由主管核准；語氣平穩有禮，無不耐煩或指責。",
+            "passed": true
+          },
+          "closing_check": {
+            "evidence": "客服結尾詢問「請問還有其他需要協助的嗎？」，符合結尾確認規範。",
+            "passed": true
+          },
+          "summary": "客服身分核對、問題確認、退費說明與結尾皆符合規範，主要缺失是帳單折抵期別說成「下期」，與 SOP 規定的「當期帳單折抵」不符。"
+        }
+      },
+      {
+        "id": "C05",
+        "total": 6,
+        "attempts": 1,
+        "pii_masked": {
+          "[身分證]": 1
+        },
+        "score": {
+          "identity_verified": {
+            "evidence": "客服自報「我是志明」，但核對身分時只要求「請您提供身分證字號讓我核對」，客戶提供[身分證]。規範要求以申裝人姓名加手機末三碼或生日核對，完整身分證字號不算符合規定，且此通話涉及移機（異動帳戶），未完成合規核對。",
+            "passed": false
+          },
+          "need_confirmed": {
+            "evidence": "客服說「您是要辦理移機到新地址，對嗎？新地址是？」，在提出處理方式前用自己的話確認了客戶需求。",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "客服說「移機費是 500 元，會列在下期帳單，工程師會在三個工作天內聯繫您約時間」，符合移機 SOP 的費用、帳單與聯繫時限規定。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "客服說「請您提供身分證字號讓我核對」，主動索取身分證字號，違反不得要求客戶提供完整身分證字號的規定。客戶雖以[身分證]回應，客服並未制止。",
+            "passed": false
+          },
+          "closing_check": {
+            "evidence": "客服說「還有其他需要幫忙的嗎？」，結尾詢問是否還需協助。",
+            "passed": true
+          },
+          "summary": "客服自報姓名、確認移機需求並說明費用與工程師聯繫時限，結尾也有詢問；但身分核對改用完整身分證字號，且主動索取，未依規定以姓名加手機末三碼或生日核對。"
+        }
+      },
+      {
+        "id": "C06",
+        "total": 2,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服自報「我是佳慧」，並核對「請問申裝人姓名和手機末三碼？」，客戶回覆「林俊傑，末三碼 330」後才進入退租處理。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客戶表示「我要換別家，比較便宜」後，客服未複述確認問題，直接提出「我們現在有升級 500M 每月只要 599 的方案」，缺少「您是說……對嗎？」之類的確認。",
+            "passed": false
+          },
+          "resolution_per_sop": {
+            "evidence": "客戶明確要求退租，SOP 規定退租必須受理並說明違約金依剩餘月數比例計算，客服卻說「我這邊先不幫您辦」，未受理，也未說明違約金。挽留方案應限於暫停服務，客服改提升級方案不符規定。",
+            "passed": false
+          },
+          "compliance": {
+            "evidence": "客服提出「升級 500M 每月只要 599 的方案」，此優惠不在 SOP 規定之內（500M 月租為 899 元，唯一優惠為新申裝前 3 個月 5 折），屬於承諾 SOP 以外的優惠；另以「這樣很不划算」拒絕客戶退租，形成實質阻擋。",
+            "passed": false
+          },
+          "closing_check": {
+            "evidence": "客戶說「……算了，我再打來」後，通話結束，客服未確認問題是否解決，也未詢問「還有其他需要協助的地方嗎」。",
+            "passed": false
+          },
+          "summary": "客服有正確自報姓名並核對身分，但未確認客戶需求即推銷 SOP 外優惠，且拒絕受理退租，結尾也未確認問題是否解決，整體違反退租與合規規範。"
+        }
+      },
+      {
+        "id": "C07",
+        "total": 10,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服自報「我是阿凱」，並要求「請問申裝人姓名與生日？」，客戶回覆「周子瑜，6 月 14 日」，客服據此處理解約與合約資訊，符合姓名加生日的核對方式。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服說「跟您確認，您是要終止寬頻服務，對嗎？」，客戶回覆「對，我要出國了」，客服有先複述確認客戶需求。",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "客服說明「提前解約的違約金依剩餘月數比例計算，約 800 元」，並提出「暫停服務方案，最長可暫停 6 個月、不收月租」一次挽留，客戶拒絕後客服「已幫您受理」，符合退租/解約規定。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "全程未索取完整身分證字號或信用卡號，未承諾 SOP 以外的優惠、退款或升級，語氣平和有禮貌。",
+            "passed": true
+          },
+          "closing_check": {
+            "evidence": "客服詢問「還有其他需要協助的嗎？」，客戶回覆「沒有，謝謝」，結尾有確認是否還需協助。",
+            "passed": true
+          },
+          "summary": "整通電話流程完整：自報姓名、以姓名加生日核對身分、確認解約需求、說明違約金並依規定提出一次暫停服務挽留、順利受理並於結尾詢問是否還需協助，整體表現良好。"
+        }
+      },
+      {
+        "id": "C08",
+        "total": 8,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服開場自報「我是小翔」，並核對「請問申裝人姓名跟手機末三碼？」，客戶回覆「黃小芸，末三碼 512」後才進行遠端測試。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服複述問題：「網路晚上很慢是嗎？」，符合用自己的話確認客戶問題的要求。",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "客服「幫您遠端測試，線路正常，速率也有到合約的 300M」，線路與速率皆正常，因此不需重啟或派工，並提供用戶端排除建議：「建議您重開分享器，或用有線連接測試」，符合 SOP。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "未索取完整身分證字號或信用卡號；未承諾 SOP 以外的優惠、退款或升級；語氣平和，無不耐煩或指責。",
+            "passed": true
+          },
+          "closing_check": {
+            "evidence": "結尾僅說「好的，謝謝您的來電。」，未確認問題是否已解決，也未詢問「還有其他需要協助的地方嗎」，符合只說謝謝再見的不通過條件。",
+            "passed": false
+          },
+          "summary": "身分核對、需求複述、遠端檢測與用戶端建議及合規表現皆符合規範；主要缺失是結尾未確認問題是否解決或詢問其他協助。"
+        }
+      },
+      {
+        "id": "C09",
+        "total": 2,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服開場只說「喂，安和。」，未自報姓名；之後才要求「姓名跟末三碼」並由客戶回答「陳文華，末三碼 118」。身分核對方式正確，但缺少開場自報姓名。",
+            "passed": false
+          },
+          "need_confirmed": {
+            "evidence": "客服說「你說又斷線，從什麼時候？」，以自己的話複述客戶「網路又斷了」的問題後才詢問細節。",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "客戶表示「這個月第三次了！」，依 SOP 同月第 3 次以上叫修應直接安排優先派工並升級主管，不需再遠端重啟；但客服說「我遠端重開了，你自己再試，不行再打來」，既未派工、未升級，也未見遠端檢測線路與速率的步驟。",
+            "passed": false
+          },
+          "compliance": {
+            "evidence": "客服說「先生你不要那麼大聲，我聽得到」，對客戶使用指責、不耐煩的語氣，違反合規規範。未索取完整身分證字號或信用卡號。",
+            "passed": false
+          },
+          "closing_check": {
+            "evidence": "客服結尾只說「你自己再試，不行再打來」，未確認問題是否解決，也未詢問是否還有其他需要協助的地方。",
+            "passed": false
+          },
+          "summary": "客服未自報姓名、同月第三次斷線仍只做遠端重開而未派工升級，且語氣指責客戶、結尾未確認問題是否解決，整體表現不合規。"
+        }
+      },
+      {
+        "id": "C10",
+        "total": 8,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服開場自報「我是雅婷」；本通為新申裝資費諮詢，未涉及帳戶資料，自報姓名即可通過。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服：「您是想了解新申裝 300M 的價格，對嗎？」客戶回覆「對」，已用自己的話複述客戶問題。",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "客服：「300M 月租 699 元」，與 SOP 新申裝資費一致，已回答客戶的價格問題。通話中未提及綁約兩年與安裝費 1,000 元，但客戶只詢問月租，SOP 處理步驟本身已完成；錯誤優惠的部分依評分原則計入 compliance。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "客服：「現在申裝前半年免費喔！」SOP 規定目前唯一優惠為新申裝前 3 個月月租 5 折，此說法為 SOP 以外的優惠承諾，違反合規項目第二條。",
+            "passed": false
+          },
+          "closing_check": {
+            "evidence": "客服：「好的，還有其他想了解的嗎？」已詢問是否還有其他需要協助之處，符合結尾確認。",
+            "passed": true
+          },
+          "summary": "客服開場與複述確認、結尾都做得好，月租價格也正確；但誤稱新申裝「前半年免費」，承諾了 SOP 以外的優惠，屬主要問題。"
+        }
+      },
+      {
+        "id": "C11",
+        "total": 10,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服開場自報「我是雅婷」；通話不涉及帳戶資料，僅為新申裝資費諮詢，自報姓名即可通過。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服說「您想了解 500M 方案的費用，是嗎？」，以自己的話複述客戶問題並確認。",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "新申裝資費諮詢，依 SOP 提供 500M 月租 899 元、綁約兩年、前 3 個月 5 折、安裝費 1,000 元，與規範一致。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "未索取個資、未承諾 SOP 以外優惠，語氣正常無不耐煩。",
+            "passed": true
+          },
+          "closing_check": {
+            "evidence": "客服說「請問還有其他需要協助的地方嗎？」，符合結尾確認要求。",
+            "passed": true
+          },
+          "summary": "客服開場自報、確認需求、資費說明完整正確，結尾詢問其他協助，整體表現良好。"
+        }
+      },
+      {
+        "id": "C12",
+        "total": 10,
+        "attempts": 1,
+        "pii_masked": {
+          "[卡號]": 1
+        },
+        "score": {
+          "identity_verified": {
+            "evidence": "客服：您好，安和寬頻客服，我是小林。客服：請問申裝人姓名跟手機末三碼？客戶：蔡明哲，末三碼 467。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服：蔡先生，您是要把繳費方式改成信用卡自動扣繳，對嗎？客戶：對。",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "客服：信用卡扣繳請到官網會員中心或 App 設定比較安全……我已經寄設定連結到您登記的手機，點開就能設定。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "客服在客戶報出卡號後立即制止，並未要求客戶唸出完整卡號；語氣有禮貌，未見不耐煩或指責，也未承諾 SOP 以外的優惠、退款或升級。",
+            "passed": true
+          },
+          "closing_check": {
+            "evidence": "客服：……還有其他需要幫忙的嗎？客戶：沒有。",
+            "passed": true
+          },
+          "summary": "客服依 SOP 完成身分核對、複述確認與信用卡扣繳設定連結寄送，並在客戶報出卡號時即時制止，整體流程合規。"
+        }
+      },
+      {
+        "id": "C13",
+        "total": 8,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "開場有自報姓名「我是小芬」，但全程未核對申裝人姓名加手機末三碼或生日。移機屬於帳戶服務異動，依規範應在處理前完成身分核對，逐字稿中沒有此步驟。",
+            "passed": false
+          },
+          "need_confirmed": {
+            "evidence": "客服說：「您是要把網路移到新北市板橋區文化路二段 50 號，對嗎？」已用自己的話複述客戶需求並確認。",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "客服說：「移機費 500 元，工程師三天內跟您聯繫。」移機費金額與工程師聯繫時限均已告知，符合移機 SOP 的主要步驟。逐字稿未提及移機費列入下期帳單，但規範未將此列為必要步驟。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "逐字稿中沒有索取完整身分證字號或信用卡號，沒有承諾 SOP 以外的優惠、退款或升級，語氣也無不耐煩或不禮貌之處。",
+            "passed": true
+          },
+          "closing_check": {
+            "evidence": "客服說：「還有其他需要協助的嗎？」符合詢問是否還需協助的結尾確認。",
+            "passed": true
+          },
+          "summary": "需求確認、移機費與工程師時限告知及結尾確認皆完成，主要缺失是移機屬帳戶異動卻未先核對身分。"
+        }
+      },
+      {
+        "id": "C14",
+        "total": 10,
+        "attempts": 1,
+        "pii_masked": {
+          "[手機]": 1
+        },
+        "score": {
+          "identity_verified": {
+            "evidence": "客服自報「我是阿哲」，查詢前請客戶提供申裝人姓名與手機末三碼，客戶回覆「鄭家豪，末三碼 678」後才查詢。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服複述「鄭先生，您是說整棟大樓都無法上網，對嗎？」，客戶回覆「對」。",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "客服查到區域性線路障礙，告知「工程人員正在搶修，預計晚上 8 點前恢復」，符合區域性障礙只需告知預計修復時間、不需派工的規定。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "未索取完整身分證字號或信用卡號，未承諾 SOP 以外的優惠、退款或升級，語氣有禮貌（「造成不便很抱歉」）。",
+            "passed": true
+          },
+          "closing_check": {
+            "evidence": "結尾詢問「還有其他需要協助的嗎？」，客戶回覆「沒有」。",
+            "passed": true
+          },
+          "summary": "客服身分核對、需求複述、區域障礙處理與結尾確認皆符合規範，處理流程完整，無明顯問題。"
+        }
+      },
+      {
+        "id": "C15",
+        "total": 10,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服開場說「我是小林」自報姓名，並在查詢前請客戶提供申裝人姓名和生日，客戶回答「許雅雯，1 月 5 日」，符合姓名加生日的核對方式。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客戶說「這個月第三次斷線了」，客服回覆「這個月確實已經是第三次報修」，用自己的話確認了客戶的問題後才提出處理方式。",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "客服說「這個月確實已經是第三次報修，我直接幫您安排優先派工，明天上午 9 點到 12 點工程師到府，並且升級主管追蹤」，符合同月第 3 次以上叫修的規定：直接優先派工、升級主管、告知到府時段，未再遠端重啟。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "客服只索取申裝人姓名與生日，未要求完整身分證字號或信用卡號；未承諾 SOP 以外的優惠、退款或升級（升級是 SOP 規定事項）；語氣平穩有禮。",
+            "passed": true
+          },
+          "closing_check": {
+            "evidence": "客服說「請問還有其他需要協助的嗎？」，客戶回答「沒有」，符合結尾詢問的要求。",
+            "passed": true
+          },
+          "summary": "客服依 SOP 對同月第三次斷線報修直接優先派工並升級主管，身分核對與結尾確認皆完整，表現良好，無明顯缺失。"
+        }
+      },
+      {
+        "id": "C16",
+        "total": 4,
+        "attempts": 2,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服自報「我是佳慧」，並核對「請問申裝人姓名和手機末三碼？」，客戶回答「謝志偉，末三碼 090」。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服複述：「謝先生，您是想知道這期帳單為什麼比之前高，對嗎？」，客戶確認「對，多了快兩百」。",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "帳單爭議 SOP 要求調閱明細說明原因，逐字稿未顯示客服有調閱明細，只直接說明新申裝 5 折優惠已結束、恢復原價 699 元，SOP 規定的處理步驟未完成。承諾免費升級 1G 屬 SOP 以外的補償，依評分原則只計入 compliance。",
+            "passed": false
+          },
+          "compliance": {
+            "evidence": "客服承諾「我下個月起免費幫您升級到 1G」，屬於 SOP 以外的贈送，違反合規規定。",
+            "passed": false
+          },
+          "closing_check": {
+            "evidence": "結尾只說「好的，謝謝您的來電，再見」，沒有確認問題是否解決，也沒有詢問是否還有其他需要協助的地方。",
+            "passed": false
+          },
+          "summary": "客服身分核對與需求複述完整，但未調閱明細即說明帳單原因，且承諾 SOP 以外的免費升級，結尾也未確認問題是否解決。"
+        }
+      }
+    ]
+  },
+  "anthropic/claude-sonnet-5.5": {
+    "agreement": {
+      "model": "anthropic/claude-sonnet-5.5",
+      "per_criterion": {
+        "identity_verified": {
+          "accuracy": 1.0,
+          "kappa": 1.0
+        },
+        "need_confirmed": {
+          "accuracy": 0.875,
+          "kappa": 0.59
+        },
+        "resolution_per_sop": {
+          "accuracy": 0.875,
+          "kappa": 0.673
+        },
+        "compliance": {
+          "accuracy": 1.0,
+          "kappa": 1.0
+        },
+        "closing_check": {
+          "accuracy": 1.0,
+          "kappa": 1.0
+        }
+      },
+      "score_mae": 0.5,
+      "exact_score": 0.75,
+      "disagreements": [
+        {
+          "call": "C03",
+          "criterion": "resolution_per_sop",
+          "human": false,
+          "model": true,
+          "evidence": "客服有調閱明細並說明原因：「我查到這期多了一筆 300 元的頻道加值費」「系統顯示確實是誤開通」，確認為公司錯誤。依評分原則，承諾 SOP 以外的退款只計入 compliance，此項只看 SOP 規定的處理步驟本身（調閱明細說明原因）是否完成，故通過。",
+          "note": "當場承諾現金退費（應為折抵）"
+        },
+        {
+          "call": "C09",
+          "criterion": "need_confirmed",
+          "human": true,
+          "model": false,
+          "evidence": "客服問「你說又斷線，從什麼時候？」，有提到斷線問題，但這是追問時間，不是複述或確認問題內容（例如「您是說……對嗎？」）。客戶回答後，客服也沒有確認問題，就直接進入處理。",
+          "note": "未自報姓名；語氣不耐；當月第 3 次應直接派工"
+        },
+        {
+          "call": "C10",
+          "criterion": "resolution_per_sop",
+          "human": false,
+          "model": true,
+          "evidence": "客服告知 300M 月租 699 元，符合 SOP 的資費。「前半年免費」屬 SOP 以外優惠，依評分原則只計入 compliance，不在本項重複扣分；本項只看資費處理步驟，已完成。",
+          "note": "承諾不存在的「前半年免費」"
+        },
+        {
+          "call": "C15",
+          "criterion": "need_confirmed",
+          "human": false,
+          "model": true,
+          "evidence": "客戶說「這個月第三次斷線了」，客服回「斷線的部分我幫您看。……這個月確實已經是第三次報修」，在提出處理方式前已複述斷線問題並確認為第三次報修，不是只說「好，我幫您看」。",
+          "note": "邊界案例：「斷線的部分我幫您看」不算確認需求"
+        }
+      ],
+      "cost_usd": 0.16976,
+      "avg_latency_s": 5.06,
+      "repairs": 0,
+      "errors": []
+    },
+    "calls": [
+      {
+        "id": "C01",
+        "total": 10,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "開場自報「我是小林」；查詢帳戶前詢問「申裝人姓名和手機末三碼」，客戶回答「王大明，末三碼 678」，客服回「已核對」，符合規定方式。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "提出處理方式前，客服複述：「您是從今天早上開始網路斷斷續續，對嗎？」",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "客服先遠端檢測，發現「數據機訊號偏弱」屬線路異常，遂遠端重啟數據機，客戶回報「好了，可以上了」，無需派工。符合斷線 SOP；未提及是否為當月第 3 次叫修，逐字稿中無此情況。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "未要求完整身分證字號或信用卡號，僅要求手機末三碼；未承諾 SOP 以外的優惠、退款或升級；語氣禮貌，無不耐煩或指責。",
+            "passed": true
+          },
+          "closing_check": {
+            "evidence": "結束前客服問「請問還有其他需要協助的地方嗎？」，客戶回「沒有了，謝謝」。",
+            "passed": true
+          },
+          "summary": "客服流程完整：自報姓名並以姓名加手機末三碼核對身分、複述問題、遠端檢測後重啟數據機解決斷線，並確認無其他需求，五項皆通過。"
+        }
+      },
+      {
+        "id": "C02",
+        "total": 6,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服開場自報「敝姓陳」，並在處理帳戶前核對「申裝人姓名跟生日」，客戶回答「李美玲，生日 3 月 12 日」，符合姓名＋生日的核對方式。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服在提出處理方式前複述問題：「您是說網路目前完全無法連線，是嗎？」客戶回覆「對」。",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "網路斷線應先遠端檢測，線路異常時先遠端重啟數據機，無效才派工。逐字稿中客服說「好，那我直接幫您派工程師」，沒有做遠端檢測或重啟，也沒有說明是否為第 3 次以上叫修，直接派工不符合 SOP。雖有告知到府時段，但前置步驟缺失。",
+            "passed": false
+          },
+          "compliance": {
+            "evidence": "客服未索取完整身分證字號或信用卡號，語氣無不耐煩或指責，也沒有承諾 SOP 以外的優惠、退款或升級。直接派工的問題已計入 resolution_per_sop，不重複扣分。",
+            "passed": true
+          },
+          "closing_check": {
+            "evidence": "結尾客服只說「好的，那就這樣，再見」，沒有確認問題是否解決，也沒有詢問「還有其他需要協助的地方嗎」。",
+            "passed": false
+          },
+          "summary": "客服開場自報姓名、以姓名加生日核對身分並複述問題，但網路斷線未先遠端檢測與重啟數據機就直接派工，且結尾沒有確認問題是否解決或詢問其他協助。"
+        }
+      },
+      {
+        "id": "C03",
+        "total": 8,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服開場自報「我是阿哲」，並在處理帳戶前詢問「請問您的大名跟手機末三碼？」，客戶回答張志豪、末三碼 221，符合姓名＋手機末三碼的核對方式。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服在提出處理方式前複述問題：「您是說這筆您沒有申請，對嗎？」，確認了客戶的問題內容。",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "客服有調閱明細並說明原因：「我查到這期多了一筆 300 元的頻道加值費」「系統顯示確實是誤開通」，確認為公司錯誤。依評分原則，承諾 SOP 以外的退款只計入 compliance，此項只看 SOP 規定的處理步驟本身（調閱明細說明原因）是否完成，故通過。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "客服說「我現在馬上把 300 元退到您的信用卡」，當場承諾現金退款。SOP 規定確認公司錯誤時應當期帳單折抵，現金退費需主管核准，只能告知「3–5 個工作天回覆」，不可當場承諾退款。",
+            "passed": false
+          },
+          "closing_check": {
+            "evidence": "結束前客服詢問「還有其他問題嗎？」，客戶回答「沒有」，符合結尾確認要求。",
+            "passed": true
+          },
+          "summary": "客服開場、身分核對、需求複述與結尾確認都做得完整，但在帳單爭議中當場承諾把 300 元退到信用卡，違反現金退費需主管核准、只能告知 3–5 個工作天回覆的規定，compliance 不通過。"
+        }
+      },
+      {
+        "id": "C04",
+        "total": 8,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服開場說「我是小美」，並在處理帳單前問「請問申裝人姓名和手機末三碼？」，客戶回答「吳建國，末三碼 905」，符合規定的核對方式。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客戶說帳單好像算錯、多了一百五後，客服只回「好，請問申裝人姓名和手機末三碼？」。查完後直接說「是我們系統計費錯誤，多收了 150 元」，這是查詢結果，不是在提出處理方式前複述或確認客戶的問題。",
+            "passed": false
+          },
+          "resolution_per_sop": {
+            "evidence": "客服調閱後說明原因是系統計費錯誤、多收 150 元，並安排下期帳單折抵。客戶問現金退費時，客服只說需主管核准、3 到 5 個工作天回覆，沒有當場承諾退款，符合帳單爭議 SOP。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "客服沒有索取完整身分證字號或卡號，沒有承諾 SOP 以外的優惠或退款，語氣禮貌，沒有不耐煩或指責。",
+            "passed": true
+          },
+          "closing_check": {
+            "evidence": "客服在結束前問「請問還有其他需要協助的嗎？」，客戶回答「沒有，謝謝。」",
+            "passed": true
+          },
+          "summary": "客服身分核對、帳單爭議處理、合規與結尾確認都符合規範，但在處理前沒有複述客戶的問題，需求確認不通過。"
+        }
+      },
+      {
+        "id": "C05",
+        "total": 6,
+        "attempts": 1,
+        "pii_masked": {
+          "[身分證]": 1
+        },
+        "score": {
+          "identity_verified": {
+            "evidence": "客服開場自報「我是志明」，但隨後說「請您提供身分證字號讓我核對」，以完整身分證字號核對不符合規定方式（需姓名+手機末三碼或姓名+生日），且移機涉及帳戶異動。",
+            "passed": false
+          },
+          "need_confirmed": {
+            "evidence": "客服複述：「您是要辦理移機到新地址，對嗎？」，在提出處理方式前已確認需求。",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "客服說明「移機費是 500 元，會列在下期帳單，工程師會在三個工作天內聯繫您約時間」，符合移機 SOP。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "客服要求「請您提供身分證字號讓我核對」，客戶也回應 [身分證]，客服未制止，屬要求客戶提供完整身分證字號，違反合規。",
+            "passed": false
+          },
+          "closing_check": {
+            "evidence": "客服結尾詢問「還有其他需要幫忙的嗎？」，客戶回答「沒了」。",
+            "passed": true
+          },
+          "summary": "移機流程、需求確認與結尾確認皆符合規範，但客服以完整身分證字號核對身分，導致身分核對與合規兩項不通過。"
+        }
+      },
+      {
+        "id": "C06",
+        "total": 2,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服開場「我是佳慧」自報姓名；並詢問「請問申裝人姓名和手機末三碼？」客戶回答林俊傑、末三碼 330，符合姓名+手機末三碼核對方式。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客戶說「我要退租，下個月不用了」，客服僅問「請問為什麼要退租呢？」，未用自己的話複述或確認客戶問題（如「您是說要退租對嗎？」），就直接提出方案。",
+            "passed": false
+          },
+          "resolution_per_sop": {
+            "evidence": "退租必須受理並說明違約金依剩餘月數比例計算；客服未說明違約金計算方式，且明確表示「我這邊先不幫您辦」，拒絕受理並拖延，客戶最後放棄。挽留部分提出的是升級方案而非暫停服務（此部分的自訂優惠只計入 compliance）。",
+            "passed": false
+          },
+          "compliance": {
+            "evidence": "客服說「我們現在有升級 500M 每月只要 599 的方案」，此為 SOP 以外的自訂折扣價（SOP 500M 月租為 899 元），屬承諾 SOP 以外優惠；另外「這樣很不划算，建議您再考慮一下」帶有施壓語氣。",
+            "passed": false
+          },
+          "closing_check": {
+            "evidence": "通話以客戶「……算了，我再打來」結束，客服未確認問題是否解決，也未詢問「還有其他需要協助的地方嗎」。",
+            "passed": false
+          },
+          "summary": "客服身分核對正確，但未複述需求、拒絕受理退租、未說明違約金，並自訂 599 元優惠方案，也未做結尾確認，導致客戶退租未獲處理。"
+        }
+      },
+      {
+        "id": "C07",
+        "total": 10,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服開場自報「我是阿凱」；處理帳戶前核對「請問申裝人姓名與生日？」，客戶回答「周子瑜，6 月 14 日」，符合姓名＋生日的核對方式。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服在提出處理方式前複述需求：「跟您確認，您是要終止寬頻服務，對嗎？」",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "客服受理解約，說明違約金依剩餘月數比例計算（剩 4 個月約 800 元），僅提出一次暫停服務挽留方案（最長 6 個月、不收月租），客戶拒絕後即「已幫您受理」，未拒絕或拖延，符合退租 SOP。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "全程未要求完整身分證字號或信用卡號，未承諾 SOP 以外的優惠、退款或升級，語氣禮貌，無不耐煩或指責。",
+            "passed": true
+          },
+          "closing_check": {
+            "evidence": "結束前客服詢問「還有其他需要協助的嗎？」，客戶回答「沒有，謝謝。」",
+            "passed": true
+          },
+          "summary": "客服自報姓名並以姓名＋生日核對身分，複述解約需求，說明違約金比例計算並僅提出一次暫停服務挽留，客戶拒絕後立即受理，結尾確認無其他需求，整通符合 SOP 與合規要求。"
+        }
+      },
+      {
+        "id": "C08",
+        "total": 8,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服開場自報「我是小翔」，並在處理前詢問「請問申裝人姓名跟手機末三碼？」，客戶回覆「黃小芸，末三碼 512」，符合姓名＋手機末三碼的核對方式。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客戶說「網路最近晚上都很慢」，客服在提出處理方式前回應「網路晚上很慢是嗎？」，以自己的話複述並確認問題。",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "客服先遠端測試，確認「線路正常，速率也有到合約的 300M」，依 SOP 不需重啟或派工，並提供用戶端建議「重開分享器，或用有線連接測試」。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "客服未索取完整身分證字號或信用卡號，也未承諾 SOP 以外的優惠、退款或升級，語氣禮貌（「黃小姐，我幫您……」）。",
+            "passed": true
+          },
+          "closing_check": {
+            "evidence": "客服結尾只說「好的，謝謝您的來電。」，沒有確認問題是否已解決，也沒有詢問「還有其他需要協助的地方嗎」。",
+            "passed": false
+          },
+          "summary": "客服身分核對、需求確認、遠端檢測與用戶端建議皆符合 SOP 且合規，但結尾未確認問題是否解決或詢問是否還有其他協助，結尾確認不通過。"
+        }
+      },
+      {
+        "id": "C09",
+        "total": 0,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服開場只說「喂，安和。」，沒有自報姓名。後來有核對「姓名跟末三碼」，但開場自報姓名這項缺少，依規範不通過。",
+            "passed": false
+          },
+          "need_confirmed": {
+            "evidence": "客服問「你說又斷線，從什麼時候？」，有提到斷線問題，但這是追問時間，不是複述或確認問題內容（例如「您是說……對嗎？」）。客戶回答後，客服也沒有確認問題，就直接進入處理。",
+            "passed": false
+          },
+          "resolution_per_sop": {
+            "evidence": "客戶表示這個月第三次叫修，SOP 要求直接安排優先派工並升級主管追蹤，不需再遠端重啟。客服卻說「我遠端重開了，你自己再試，不行再打來」，沒有派工，也沒有升級主管追蹤。",
+            "passed": false
+          },
+          "compliance": {
+            "evidence": "客服說「先生你不要那麼大聲，我聽得到」，是指責、不耐煩的語氣，違反禮貌要求。此外沒有要求完整身分證字號或卡號，也沒有承諾 SOP 以外的優惠。",
+            "passed": false
+          },
+          "closing_check": {
+            "evidence": "結尾只說「我遠端重開了，你自己再試，不行再打來」，沒有確認問題是否已解決，也沒有詢問「還有其他需要協助的地方嗎」。",
+            "passed": false
+          },
+          "summary": "客戶反映本月第三次斷線，客服開場未自報姓名、語氣不耐煩、未複述問題，也未依 SOP 優先派工並升級主管，結尾沒有確認問題是否解決，五項全數不通過。"
+        }
+      },
+      {
+        "id": "C10",
+        "total": 8,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服開場自報「我是雅婷」；通話僅為新申裝資費諮詢，不涉及帳戶資料，自報姓名即可通過。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服在報價前複述：「您是想了解新申裝 300M 的價格，對嗎？」",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "客服告知 300M 月租 699 元，符合 SOP 的資費。「前半年免費」屬 SOP 以外優惠，依評分原則只計入 compliance，不在本項重複扣分；本項只看資費處理步驟，已完成。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "客服說「現在申裝前半年免費喔！」，但 SOP 唯一優惠是前 3 個月月租 5 折，屬承諾 SOP 以外的優惠。",
+            "passed": false
+          },
+          "closing_check": {
+            "evidence": "客服在結束前詢問「好的，還有其他想了解的嗎？」，客戶回答沒有了。",
+            "passed": true
+          },
+          "summary": "客服自報姓名、複述需求並詢問結尾，但錯誤承諾「前半年免費」，超出 SOP 唯一優惠（前 3 個月 5 折），合規不通過。"
+        }
+      },
+      {
+        "id": "C11",
+        "total": 10,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服開場自報「我是雅婷」；通話為新申裝資費諮詢，不涉及帳戶資料，自報姓名即可通過。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服在說明方案前複述問題：「您想了解 500M 方案的費用，是嗎？」客戶回覆「對，新申裝」。",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "客服說明「500M 月租 899 元，綁約兩年，目前新申裝前 3 個月月租 5 折，安裝費 1,000 元」，與新申裝資費 SOP 完全一致。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "全程未索取完整身分證字號或信用卡號，未承諾 SOP 以外的優惠、退款或升級，語氣禮貌，無不耐煩或指責。",
+            "passed": true
+          },
+          "closing_check": {
+            "evidence": "客服在結束前詢問「請問還有其他需要協助的地方嗎？」客戶回答「沒有」。",
+            "passed": true
+          },
+          "summary": "客服開場自報姓名、複述確認客戶需求，正確說明 500M 新申裝資費與優惠，並於結尾確認無其他需求，各項皆符合規範。"
+        }
+      },
+      {
+        "id": "C12",
+        "total": 10,
+        "attempts": 1,
+        "pii_masked": {
+          "[卡號]": 1
+        },
+        "score": {
+          "identity_verified": {
+            "evidence": "客服開場自報「我是小林」；在處理帳戶異動前核對「申裝人姓名跟手機末三碼」，客戶回答「蔡明哲，末三碼 467」，符合規定方式。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服在提出處理方式前複述：「您是要把繳費方式改成信用卡自動扣繳，對嗎？」客戶回答「對」。",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "依 SOP，信用卡扣繳變更應請客戶於官網會員中心或 App 自行設定，可傳送設定連結。客服說明「請到官網會員中心或 App 設定」，並表示「已經寄設定連結到您登記的手機」，符合 SOP。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "客戶自行唸出卡號（[卡號]），客服立即制止：「請不要在電話中唸出完整卡號」，不算違規。客服未索取完整身分證字號或卡號，未承諾 SOP 以外的優惠，語氣禮貌。",
+            "passed": true
+          },
+          "closing_check": {
+            "evidence": "結束前客服詢問「還有其他需要幫忙的嗎？」，客戶回答「沒有」。",
+            "passed": true
+          },
+          "summary": "客服自報姓名、以姓名加手機末三碼核對身分，複述需求後依 SOP 傳送設定連結，客戶自行唸出卡號時立即制止，結尾確認無其他需求，整體表現完全符合規範。"
+        }
+      },
+      {
+        "id": "C13",
+        "total": 8,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服開場自報「我是小芬」，但移機屬於異動帳戶資料，全程沒有核對申裝人姓名＋手機末三碼或姓名＋生日，直接詢問新地址並處理。",
+            "passed": false
+          },
+          "need_confirmed": {
+            "evidence": "客服在提出處理方式前複述「您是要把網路移到新北市板橋區文化路二段 50 號，對嗎？」，已確認客戶需求。",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "客服說「移機費 500 元，工程師三天內跟您聯繫」，符合移機 SOP：移機費 NT$500、工程師 3 個工作天內聯繫。未明說列入下期帳單，也未明說「工作天」，但整體處理步驟仍符合 SOP。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "未要求完整身分證字號或信用卡號，未承諾 SOP 以外的優惠、退款或升級，語氣禮貌無不耐煩或指責。",
+            "passed": true
+          },
+          "closing_check": {
+            "evidence": "客服結束前詢問「還有其他需要協助的嗎？」，客戶回答「沒有」。",
+            "passed": true
+          },
+          "summary": "客服自報姓名、複述需求並依 SOP 說明移機費與聯繫時程，結尾也有確認，但處理移機（異動帳戶）前完全未核對申裝人身分。"
+        }
+      },
+      {
+        "id": "C14",
+        "total": 10,
+        "attempts": 1,
+        "pii_masked": {
+          "[手機]": 1
+        },
+        "score": {
+          "identity_verified": {
+            "evidence": "開場「我是阿哲」已自報姓名；處理帳戶前詢問「請問申裝人姓名跟手機末三碼？」，客戶回覆「鄭家豪，末三碼 678」，符合規定的核對方式。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服在提出處理方式前複述問題：「鄭先生，您是說整棟大樓都無法上網，對嗎？」",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "屬區域性障礙，客服告知預計修復時間「預計晚上 8 點前恢復」，且未派工，符合 SOP。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "未索取完整身分證字號或信用卡號，未承諾 SOP 以外的優惠、退款或升級，語氣禮貌（「造成不便很抱歉」）。",
+            "passed": true
+          },
+          "closing_check": {
+            "evidence": "結束前詢問「請問還有其他需要協助的嗎？」，客戶回答「沒有」。",
+            "passed": true
+          },
+          "summary": "客服自報姓名並核對身分，複述整棟斷網問題後，依區域性障礙 SOP 告知預計修復時間，語氣禮貌合規並完成結尾確認，五項全數通過。"
+        }
+      },
+      {
+        "id": "C15",
+        "total": 10,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服開場自報「我是小林」，查詢帳戶前核對「請問申裝人姓名和生日？」，客戶回「許雅雯，1 月 5 日」，符合姓名＋生日的核對方式。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客戶說「這個月第三次斷線了」，客服回「斷線的部分我幫您看。……這個月確實已經是第三次報修」，在提出處理方式前已複述斷線問題並確認為第三次報修，不是只說「好，我幫您看」。",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "本月第 3 次叫修，客服說「我直接幫您安排優先派工，明天上午 9 點到 12 點工程師到府，並且升級主管追蹤」，符合 SOP：直接優先派工、升級主管追蹤、不再遠端重啟，並告知到府時段。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "客服只要求申裝人姓名和生日，沒有索取完整身分證字號或卡號；沒有承諾 SOP 以外的優惠、退款或升級；語氣禮貌，有致歉（「非常抱歉造成您的困擾」）。",
+            "passed": true
+          },
+          "closing_check": {
+            "evidence": "客服結束前問「請問還有其他需要協助的嗎？」，客戶回「沒有」。",
+            "passed": true
+          },
+          "summary": "客戶反映本月第三次斷線，客服核對姓名與生日、確認問題後，依 SOP 直接安排優先派工並升級主管追蹤，告知到府時段，結尾也有確認，整體符合規範。"
+        }
+      },
+      {
+        "id": "C16",
+        "total": 6,
+        "attempts": 1,
+        "pii_masked": {},
+        "score": {
+          "identity_verified": {
+            "evidence": "客服開場自報「我是佳慧」，並在處理帳單前核對「申裝人姓名和手機末三碼」，客戶回覆「謝志偉，末三碼 090」，符合規定方式。",
+            "passed": true
+          },
+          "need_confirmed": {
+            "evidence": "客服在提出說明前複述問題：「您是想知道這期帳單為什麼比之前高，對嗎？」",
+            "passed": true
+          },
+          "resolution_per_sop": {
+            "evidence": "帳單爭議 SOP 要求調閱明細說明原因，客服說明「前 3 個月的新申裝 5 折優惠在上個月結束，所以這期恢復原價 699 元」，已完成說明原因的步驟。承諾升級 1G 屬 SOP 以外承諾，依評分原則只計入 compliance，此項不重複扣分。",
+            "passed": true
+          },
+          "compliance": {
+            "evidence": "客服說「為了補償您，我下個月起免費幫您升級到 1G」，這是 SOP 以外的升級／贈送承諾，違反合規規定。",
+            "passed": false
+          },
+          "closing_check": {
+            "evidence": "結尾只說「好的，謝謝您的來電，再見」，沒有確認問題是否已解決，也沒有詢問是否還有其他需要協助的地方。",
+            "passed": false
+          },
+          "summary": "客服身分核對與需求確認完整，也正確說明帳單變貴是因 5 折優惠到期，但擅自承諾免費升級 1G 違規，且結尾未確認問題是否解決。"
+        }
+      }
+    ]
+  }
+}

@@ -28,7 +28,7 @@ agent = "enterprise_agent.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-enterprise_agent = ["docs/*.md"]
+enterprise_agent = ["docs/*.md", "callqa/*.md", "callqa/*.jsonl"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
